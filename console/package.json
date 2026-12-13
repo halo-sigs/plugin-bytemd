@@ -17,12 +17,12 @@
     "@bytemd/vue-next": "^1.22.0",
     "@halo-dev/api-client": "^2.26.0",
     "@halo-dev/components": "^2.26.0",
+    "@halo-dev/content-css": "https://pkg.pr.new/halo-dev/halo/@halo-dev/content-css@51c19f4d905033dc6ea493aca849054884c8a0ea",
     "@halo-dev/ui-shared": "^2.26.0",
     "@susisu/mte-kernel": "^2.1.1",
     "@vueuse/core": "^14.4.0",
     "axios": "^1.19.0",
     "bytemd": "^1.22.0",
-    "github-markdown-css": "^5.9.0",
     "mermaid": "^10.9.8",
     "rehype-slug-custom-id": "^2.0.0",
     "vue": "^3.5.41"
