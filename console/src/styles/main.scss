@@ -4,6 +4,8 @@
 .bytemd {
   height: 100%;
   border: none;
+  color: var(--ui-color-foreground, #24292e);
+  background-color: var(--ui-color-surface, #fff);
 }
 .bytemd.bytemd-fullscreen {
   z-index: 9999;
@@ -14,90 +16,466 @@
 .bytemd .markdown-body ol {
   list-style: decimal;
 }
+.bytemd :is(.halo-content, .markdown-body) {
+  --halo-content-font-sans: var(
+    --ui-font-sans,
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    "Noto Color Emoji"
+  );
+  --halo-content-font-mono: var(
+    --ui-font-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    "Courier New",
+    monospace
+  );
+  --halo-content-text: var(--ui-color-foreground, #24292e);
+  --halo-content-heading: var(--ui-color-foreground, #24292e);
+  --halo-content-muted: var(--ui-color-foreground-muted, #6a737d);
+  --halo-content-link: var(--ui-color-link, #0366d6);
+  --halo-content-link-hover: var(--ui-color-link-hover, #0366d6);
+  --halo-content-border: var(--ui-color-border, #e1e4e8);
+  --halo-content-surface: var(--ui-color-surface-muted, #f6f8fa);
+  --halo-content-surface-subtle: var(--ui-color-surface-subtle, #fafbfc);
+  --halo-content-code-bg: var(--ui-color-surface-muted, rgba(27, 31, 35, 0.05));
+  --halo-content-code-text: var(--ui-color-foreground, #24292e);
+  --halo-content-code-block-bg: var(--ui-color-code-background, #f6f8fa);
+  --halo-content-code-block-text: var(--ui-color-code-foreground, #24292e);
+  --halo-content-mark-bg: var(--ui-color-warning-soft, #fff5ad);
+  --halo-content-mark-text: var(--ui-color-foreground, #24292e);
+  --halo-content-focus: var(--ui-color-ring, #0366d6);
+  --halo-content-selection-bg: var(
+    --ui-color-selection-background,
+    rgba(3, 102, 214, 0.25)
+  );
+  --halo-content-radius: var(--ui-radius-md, 6px);
+}
+.bytemd .markdown-body {
+  color: var(--halo-content-text, var(--ui-color-foreground, #24292e));
+  background-color: var(--ui-color-surface, #fff);
+}
+.bytemd .markdown-body a {
+  color: var(--halo-content-link, var(--ui-color-link, #0969da));
+}
+.bytemd .markdown-body a:hover {
+  color: var(--halo-content-link-hover, var(--ui-color-link-hover, #0969da));
+}
+.bytemd .markdown-body mark {
+  color: var(--halo-content-mark-text, var(--ui-color-foreground, #24292e));
+  background-color: var(
+    --halo-content-mark-bg,
+    var(--ui-color-warning-soft, #fff8c5)
+  );
+}
+.bytemd .markdown-body hr {
+  background: transparent;
+  border-top-color: var(--halo-content-border, var(--ui-color-border, #d1d9e0));
+}
+.bytemd .markdown-body kbd {
+  color: var(--halo-content-text, var(--ui-color-foreground, #24292e));
+  background-color: var(
+    --halo-content-surface,
+    var(--ui-color-surface-muted, #f6f8fa)
+  );
+  border-color: var(--halo-content-border, var(--ui-color-border, #d1d9e0));
+  border-bottom-color: var(
+    --halo-content-border,
+    var(--ui-color-border, #d1d9e0)
+  );
+}
+.bytemd .markdown-body h6 {
+  color: var(--halo-content-muted, var(--ui-color-foreground-muted, #59636e));
+}
+.bytemd .markdown-body blockquote {
+  color: var(--halo-content-muted, var(--ui-color-foreground-muted, #59636e));
+  border-left-color: var(
+    --halo-content-border,
+    var(--ui-color-border, #d1d9e0)
+  );
+}
+.bytemd .markdown-body h1,
+.bytemd .markdown-body h2 {
+  border-bottom-color: var(
+    --halo-content-border,
+    var(--ui-color-border, #d1d9e0)
+  );
+}
+.bytemd .markdown-body code,
+.bytemd .markdown-body tt {
+  color: var(--halo-content-code-text, var(--ui-color-foreground, #24292e));
+  background-color: var(
+    --halo-content-code-bg,
+    var(--ui-color-surface-muted, rgba(129, 139, 152, 0.12))
+  );
+}
+.bytemd .markdown-body pre {
+  color: var(
+    --halo-content-code-block-text,
+    var(--ui-color-code-foreground, #24292e)
+  );
+  background-color: var(
+    --halo-content-code-block-bg,
+    var(--ui-color-code-background, #f6f8fa)
+  );
+}
+.bytemd .markdown-body pre code,
+.bytemd .markdown-body pre tt {
+  color: inherit;
+  background-color: transparent;
+}
+.bytemd .markdown-body table th,
+.bytemd .markdown-body table td {
+  border-color: var(--halo-content-border, var(--ui-color-border, #d1d9e0));
+}
+.bytemd .markdown-body table tr {
+  background-color: transparent;
+  border-top-color: var(--halo-content-border, var(--ui-color-border, #d1d9e0));
+}
+.bytemd .markdown-body table th {
+  background-color: var(
+    --halo-content-surface,
+    var(--ui-color-surface-muted, #f6f8fa)
+  );
+}
+.bytemd .markdown-body table tr:nth-child(2n) {
+  background-color: var(
+    --halo-content-surface-subtle,
+    var(--ui-color-surface-subtle, #f6f8fa)
+  );
+}
+[data-theme="dark"] .bytemd,
+[data-theme="dark"] .bytemd .markdown-body {
+  color-scheme: dark;
+}
+.bytemd-toolbar,
+.bytemd-status,
+.bytemd-sidebar,
+.bytemd-split .bytemd-preview {
+  border-color: var(--ui-color-border, #e1e4e8);
+}
+.bytemd-toolbar {
+  background-color: var(--ui-color-surface-subtle, #fafbfc);
+}
+.bytemd-toolbar-tab-active,
+.bytemd-toolbar-icon-active,
+.bytemd-sidebar-close:hover,
+.bytemd-status-right span:hover {
+  color: var(--ui-color-primary-strong, #0366d6);
+}
+.bytemd-toolbar-icon:hover,
+.bytemd-dropdown-item:hover {
+  background-color: var(--ui-color-surface-hover, #e1e4e8);
+}
+.bytemd-dropdown-title {
+  border-bottom-color: var(--ui-color-border, #e1e4e8);
+  color: var(--ui-color-foreground-secondary, #444d56);
+}
+.bytemd-sidebar ul {
+  color: var(--ui-color-foreground-muted, #959da5);
+}
+.bytemd-toc-active {
+  color: var(--ui-color-primary-strong, #0366d6);
+  background-color: var(--ui-color-surface-selected, #f6f8fa);
+}
+.bytemd-status-error,
+.bytemd-mermaid-error {
+  color: var(--ui-color-danger-strong, #b91c1c);
+}
+.bytemd-editor .CodeMirror pre.CodeMirror-placeholder {
+  color: var(--ui-color-foreground-muted, #959da5);
+}
+.tippy-box[data-theme~="light-border"] {
+  color: var(--ui-color-foreground, #333);
+  background-color: var(--ui-color-surface-elevated, #fff);
+  border-color: var(--ui-color-border, rgba(0, 8, 16, 0.15));
+  box-shadow: var(--ui-shadow-md, 0 4px 14px -2px #00081014);
+}
+.tippy-box[data-theme~="light-border"] > .tippy-backdrop {
+  background-color: var(--ui-color-surface-elevated, #fff);
+}
+.tippy-box[data-theme~="light-border"] > .tippy-arrow::before {
+  border-color: transparent;
+}
+.tippy-box[data-theme~="light-border"][data-placement^="top"]
+  > .tippy-arrow::before {
+  border-top-color: var(--ui-color-surface-elevated, #fff);
+}
+.tippy-box[data-theme~="light-border"][data-placement^="bottom"]
+  > .tippy-arrow::before {
+  border-bottom-color: var(--ui-color-surface-elevated, #fff);
+}
+.tippy-box[data-theme~="light-border"][data-placement^="left"]
+  > .tippy-arrow::before {
+  border-left-color: var(--ui-color-surface-elevated, #fff);
+}
+.tippy-box[data-theme~="light-border"][data-placement^="right"]
+  > .tippy-arrow::before {
+  border-right-color: var(--ui-color-surface-elevated, #fff);
+}
+.bytemd .CodeMirror {
+  color: var(--ui-color-foreground, #000);
+  background-color: var(--ui-color-surface, #fff);
+}
+.bytemd .CodeMirror-scrollbar-filler,
+.bytemd .CodeMirror-gutter-filler {
+  background-color: var(--ui-color-surface, #fff);
+}
+.bytemd .CodeMirror-gutters {
+  border-right-color: var(--ui-color-border, #ddd);
+  background-color: var(--ui-color-surface-subtle, #f7f7f7);
+}
+.bytemd .CodeMirror-linenumber,
+.bytemd .CodeMirror-guttermarker-subtle {
+  color: var(--ui-color-foreground-subtle, #999);
+}
+.bytemd .CodeMirror-guttermarker {
+  color: var(--ui-color-foreground, #000);
+}
+.bytemd .CodeMirror-cursor {
+  border-left-color: var(--ui-color-foreground, #000);
+}
+.bytemd .CodeMirror div.CodeMirror-secondarycursor {
+  border-left-color: var(--ui-color-foreground-subtle, #c0c0c0);
+}
+.bytemd .CodeMirror-ruler {
+  border-left-color: var(--ui-color-border, #ccc);
+}
+.bytemd .CodeMirror-selected {
+  background: var(--ui-color-surface-selected, #d9d9d9);
+}
+.bytemd .CodeMirror-focused .CodeMirror-selected,
+.bytemd .CodeMirror-line::selection,
+.bytemd .CodeMirror-line > span::selection,
+.bytemd .CodeMirror-line > span > span::selection {
+  background: var(--ui-color-selection-background, #d7d4f0);
+}
+.bytemd .CodeMirror-line::-moz-selection,
+.bytemd .CodeMirror-line > span::-moz-selection,
+.bytemd .CodeMirror-line > span > span::-moz-selection {
+  background: var(--ui-color-selection-background, #d7d4f0);
+}
+.bytemd .CodeMirror-activeline-background {
+  background: var(--ui-color-surface-subtle, #e8f2ff);
+}
+.bytemd .CodeMirror-matchingbracket {
+  color: var(--ui-color-success-strong, #0b0);
+}
+.bytemd .CodeMirror-nonmatchingbracket {
+  color: var(--ui-color-danger-strong, #a22);
+}
+.bytemd .CodeMirror-matchingtag {
+  background: var(--ui-color-warning-soft, rgba(255, 150, 0, 0.3));
+}
+.bytemd .cm-s-default .cm-header,
+.bytemd .cm-s-default .cm-def,
+.bytemd .cm-s-default .cm-keyword {
+  color: var(--ui-color-primary-strong, #708);
+}
+.bytemd .cm-s-default .cm-quote,
+.bytemd .cm-s-default .cm-variable-3,
+.bytemd .cm-s-default .cm-type,
+.bytemd .cm-s-default .cm-tag {
+  color: var(--ui-color-success-strong, #085);
+}
+.bytemd .cm-s-default .cm-atom,
+.bytemd .cm-s-default .cm-variable-2,
+.bytemd .cm-s-default .cm-builtin,
+.bytemd .cm-s-default .cm-attribute {
+  color: var(--ui-color-info-strong, #05a);
+}
+.bytemd .cm-s-default .cm-number,
+.bytemd .cm-s-default .cm-string-2 {
+  color: var(--ui-color-warning-strong, #164);
+}
+.bytemd .cm-s-default .cm-string {
+  color: var(--ui-color-danger-strong, #a11);
+}
+.bytemd .cm-s-default .cm-comment,
+.bytemd .cm-s-default .cm-meta,
+.bytemd .cm-s-default .cm-qualifier {
+  color: var(--ui-color-foreground-muted, #a50);
+}
+.bytemd .cm-s-default .cm-bracket {
+  color: var(--ui-color-foreground-secondary, #997);
+}
+.bytemd .cm-s-default .cm-hr {
+  color: var(--ui-color-foreground-subtle, #999);
+}
+.bytemd .cm-s-default .cm-link {
+  color: var(--ui-color-link, #00c);
+}
+.bytemd .cm-s-default .cm-error,
+.bytemd .cm-invalidchar {
+  color: var(--ui-color-danger-strong, red);
+}
 .bytemd-mermaid {
-  --bytemd-mermaid-background: white;
-  --bytemd-mermaid-primary-color: #ececff;
-  --bytemd-mermaid-primary-text-color: #131300;
-  --bytemd-mermaid-primary-border-color: hsl(240, 60%, 86.2745098039%);
-  --bytemd-mermaid-secondary-color: #ffffde;
-  --bytemd-mermaid-secondary-text-color: #000021;
-  --bytemd-mermaid-secondary-border-color: hsl(60, 60%, 83.5294117647%);
-  --bytemd-mermaid-tertiary-color: hsl(80, 100%, 96.2745098039%);
-  --bytemd-mermaid-tertiary-text-color: rgb(6.3333333334, 0, 19.0000000001);
-  --bytemd-mermaid-tertiary-border-color: hsl(80, 60%, 86.2745098039%);
-  --bytemd-mermaid-note-bkg-color: #fff5ad;
-  --bytemd-mermaid-note-text-color: black;
-  --bytemd-mermaid-note-border-color: #aaaa33;
-  --bytemd-mermaid-line-color: #333333;
-  --bytemd-mermaid-text-color: #333;
-  --bytemd-mermaid-main-bkg: #ececff;
-  --bytemd-mermaid-error-bkg-color: #552222;
-  --bytemd-mermaid-error-text-color: #552222;
-  --bytemd-mermaid-node-border: #9370db;
-  --bytemd-mermaid-cluster-bkg: #ffffde;
-  --bytemd-mermaid-cluster-border: #aaaa33;
-  --bytemd-mermaid-default-link-color: #333333;
-  --bytemd-mermaid-title-color: #333;
-  --bytemd-mermaid-edge-label-background: #e8e8e8;
-  --bytemd-mermaid-actor-bkg: #ececff;
-  --bytemd-mermaid-actor-border: hsl(
-    259.6261682243,
-    59.7765363128%,
-    87.9019607843%
+  --bytemd-mermaid-background: var(--ui-color-surface, white);
+  --bytemd-mermaid-primary-color: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 16%,
+    var(--ui-color-surface, white)
   );
-  --bytemd-mermaid-actor-text-color: black;
-  --bytemd-mermaid-actor-line-color: grey;
-  --bytemd-mermaid-signal-color: #333;
-  --bytemd-mermaid-signal-text-color: #333;
-  --bytemd-mermaid-label-box-bkg-color: #ececff;
-  --bytemd-mermaid-label-box-border-color: hsl(
-    259.6261682243,
-    59.7765363128%,
-    87.9019607843%
+  --bytemd-mermaid-primary-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-primary-border-color: var(--ui-color-primary, #6f42c1);
+  --bytemd-mermaid-secondary-color: color-mix(
+    in oklab,
+    var(--ui-color-info, #0969da) 14%,
+    var(--ui-color-surface, white)
   );
-  --bytemd-mermaid-label-text-color: black;
-  --bytemd-mermaid-loop-text-color: black;
-  --bytemd-mermaid-activation-border-color: #666;
-  --bytemd-mermaid-activation-bkg-color: #f4f4f4;
-  --bytemd-mermaid-sequence-number-color: white;
-  --bytemd-mermaid-alt-background: #f0f0f0;
-  --bytemd-mermaid-class-text: #131300;
-  --bytemd-mermaid-c-scale0: hsl(240, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale1: hsl(60, 100%, 73.5294117647%);
-  --bytemd-mermaid-c-scale2: hsl(80, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale3: hsl(270, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale4: hsl(300, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale5: hsl(330, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale6: hsl(0, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale7: hsl(30, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale8: hsl(90, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale9: hsl(150, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale10: hsl(180, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale11: hsl(210, 100%, 76.2745098039%);
-  --bytemd-mermaid-c-scale-inv0: hsl(60, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv1: hsl(240, 100%, 83.5294117647%);
-  --bytemd-mermaid-c-scale-inv2: hsl(260, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv3: hsl(90, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv4: hsl(120, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv5: hsl(150, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv6: hsl(180, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv7: hsl(210, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv8: hsl(270, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv9: hsl(330, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv10: hsl(0, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-inv11: hsl(30, 100%, 86.2745098039%);
-  --bytemd-mermaid-c-scale-label0: #ffffff;
-  --bytemd-mermaid-c-scale-label1: black;
-  --bytemd-mermaid-c-scale-label2: black;
-  --bytemd-mermaid-c-scale-label3: #ffffff;
-  --bytemd-mermaid-c-scale-label4: black;
-  --bytemd-mermaid-c-scale-label5: black;
-  --bytemd-mermaid-c-scale-label6: black;
-  --bytemd-mermaid-c-scale-label7: black;
-  --bytemd-mermaid-c-scale-label8: black;
-  --bytemd-mermaid-c-scale-label9: black;
-  --bytemd-mermaid-c-scale-label10: black;
-  --bytemd-mermaid-c-scale-label11: black;
+  --bytemd-mermaid-secondary-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-secondary-border-color: var(--ui-color-info, #0969da);
+  --bytemd-mermaid-tertiary-color: color-mix(
+    in oklab,
+    var(--ui-color-warning, #9a6700) 14%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-tertiary-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-tertiary-border-color: var(--ui-color-warning, #9a6700);
+  --bytemd-mermaid-note-bkg-color: color-mix(
+    in oklab,
+    var(--ui-color-warning, #9a6700) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-note-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-note-border-color: var(--ui-color-warning, #9a6700);
+  --bytemd-mermaid-line-color: var(--ui-color-foreground-muted, #57606a);
+  --bytemd-mermaid-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-main-bkg: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 16%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-error-bkg-color: color-mix(
+    in oklab,
+    var(--ui-color-danger, #cf222e) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-error-text-color: var(--ui-color-danger-strong, #a40e26);
+  --bytemd-mermaid-node-border: var(--ui-color-primary, #6f42c1);
+  --bytemd-mermaid-cluster-bkg: var(--ui-color-surface-subtle, #f6f8fa);
+  --bytemd-mermaid-cluster-border: var(--ui-color-border-strong, #d0d7de);
+  --bytemd-mermaid-default-link-color: var(--ui-color-link, #0366d6);
+  --bytemd-mermaid-title-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-edge-label-background: var(--ui-color-surface, #fff);
+  --bytemd-mermaid-actor-bkg: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 16%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-actor-border: var(--ui-color-primary, #6f42c1);
+  --bytemd-mermaid-actor-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-actor-line-color: var(--ui-color-border-strong, #d0d7de);
+  --bytemd-mermaid-signal-color: var(--ui-color-foreground-muted, #57606a);
+  --bytemd-mermaid-signal-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-label-box-bkg-color: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 16%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-label-box-border-color: var(--ui-color-primary, #6f42c1);
+  --bytemd-mermaid-label-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-loop-text-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-activation-border-color: var(
+    --ui-color-border-strong,
+    #d0d7de
+  );
+  --bytemd-mermaid-activation-bkg-color: var(--ui-color-surface-muted, #f4f4f4);
+  --bytemd-mermaid-sequence-number-color: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-alt-background: var(--ui-color-surface-muted, #f0f0f0);
+  --bytemd-mermaid-class-text: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale0: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale1: color-mix(
+    in oklab,
+    var(--ui-color-info, #0969da) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale2: color-mix(
+    in oklab,
+    var(--ui-color-success, #1a7f37) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale3: color-mix(
+    in oklab,
+    var(--ui-color-warning, #9a6700) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale4: color-mix(
+    in oklab,
+    var(--ui-color-danger, #cf222e) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale5: color-mix(
+    in oklab,
+    var(--ui-color-neutral, #57606a) 32%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale6: color-mix(
+    in oklab,
+    var(--ui-color-primary, #6f42c1) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale7: color-mix(
+    in oklab,
+    var(--ui-color-info, #0969da) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale8: color-mix(
+    in oklab,
+    var(--ui-color-success, #1a7f37) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale9: color-mix(
+    in oklab,
+    var(--ui-color-warning, #9a6700) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale10: color-mix(
+    in oklab,
+    var(--ui-color-danger, #cf222e) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale11: color-mix(
+    in oklab,
+    var(--ui-color-neutral, #57606a) 18%,
+    var(--ui-color-surface, white)
+  );
+  --bytemd-mermaid-c-scale-inv0: var(--ui-color-primary-strong, #6f42c1);
+  --bytemd-mermaid-c-scale-inv1: var(--ui-color-info-strong, #0969da);
+  --bytemd-mermaid-c-scale-inv2: var(--ui-color-success-strong, #1a7f37);
+  --bytemd-mermaid-c-scale-inv3: var(--ui-color-warning-strong, #9a6700);
+  --bytemd-mermaid-c-scale-inv4: var(--ui-color-danger-strong, #cf222e);
+  --bytemd-mermaid-c-scale-inv5: var(--ui-color-neutral-strong, #57606a);
+  --bytemd-mermaid-c-scale-inv6: var(--ui-color-primary-strong, #6f42c1);
+  --bytemd-mermaid-c-scale-inv7: var(--ui-color-info-strong, #0969da);
+  --bytemd-mermaid-c-scale-inv8: var(--ui-color-success-strong, #1a7f37);
+  --bytemd-mermaid-c-scale-inv9: var(--ui-color-warning-strong, #9a6700);
+  --bytemd-mermaid-c-scale-inv10: var(--ui-color-danger-strong, #cf222e);
+  --bytemd-mermaid-c-scale-inv11: var(--ui-color-neutral-strong, #57606a);
+  --bytemd-mermaid-c-scale-label0: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label1: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label2: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label3: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label4: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label5: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label6: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label7: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label8: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label9: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label10: var(--ui-color-foreground, #24292e);
+  --bytemd-mermaid-c-scale-label11: var(--ui-color-foreground, #24292e);
   margin: 1rem 0;
   overflow-x: auto;
   text-align: center;
@@ -107,6 +485,5 @@
   height: auto;
 }
 .bytemd-mermaid-error {
-  color: #b91c1c;
   text-align: left;
 }

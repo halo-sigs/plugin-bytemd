@@ -10,6 +10,18 @@ export function pluginSlug(): BytemdPlugin {
   };
 }
 
+export function haloContent(): BytemdPlugin {
+  return {
+    viewerEffect({ markdownBody }) {
+      markdownBody.classList.add("halo-content");
+
+      return () => {
+        markdownBody.classList.remove("halo-content");
+      };
+    },
+  };
+}
+
 export function vim(): BytemdPlugin {
   return {
     editorEffect(ctx: BytemdEditorContext) {

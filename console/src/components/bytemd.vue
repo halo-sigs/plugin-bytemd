@@ -2,6 +2,7 @@
 import { Editor } from "@bytemd/vue-next";
 import gfm from "@bytemd/plugin-gfm";
 import {
+  haloContent,
   markdownTable,
   mermaidPlugin,
   pluginSlug,
@@ -19,11 +20,12 @@ import breaks from "@bytemd/plugin-breaks";
 import type { AttachmentLike } from "@halo-dev/ui-shared";
 import { consoleApiClient, ucApiClient } from "@halo-dev/api-client";
 import "bytemd/dist/index.css";
-import "github-markdown-css/github-markdown-light.css";
+import "@halo-dev/content-css/content.css";
 import "../styles/main.scss";
 
 const basePlugins: BytemdPlugin[] = [
   gfm(),
+  haloContent(),
   pluginSlug(),
   mermaidPlugin(),
   math(),
