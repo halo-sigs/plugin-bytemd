@@ -22,3 +22,8 @@ minimumReleaseAgeExclude:
   - sass-embedded-win32-x64@1.107.0
   - sass-embedded@1.107.0
   - sass@1.107.0
+  - "@halo-dev/api-client@2.28.0"
+  - "@halo-dev/components@2.28.0"
+  - "@halo-dev/content-css@2.28.0"
+  - "@halo-dev/ui-plugin-bundler-kit@2.28.0"
+  - "@halo-dev/ui-shared@2.28.0"
